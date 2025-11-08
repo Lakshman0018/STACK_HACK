@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  /* Modern gradient backgrounds */
+  .bg-gradient-animated {
+    background: linear-gradient(
+      135deg,
+      #0077FF 0%,
+      #00C6A9 25%,
+      #3F51B5 50%,
+      #00C6A9 75%,
+      #0077FF 100%
+    );
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+  }
+  
+  .bg-gradient-mesh {
+    background-image: 
+      radial-gradient(at 40% 20%, #0077FF 0%, transparent 50%),
+      radial-gradient(at 80% 0%, #00C6A9 0%, transparent 50%),
+      radial-gradient(at 0% 50%, #3F51B5 0%, transparent 50%),
+      radial-gradient(at 80% 50%, #00C6A9 0%, transparent 50%),
+      radial-gradient(at 0% 100%, #0077FF 0%, transparent 50%);
+  }
+  
+  .bg-gradient-dark {
+    background: linear-gradient(
+      135deg,
+      #0F172A 0%,
+      #1E293B 50%,
+      #0F172A 100%
+    );
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Glass morphism effects */
+  .glass-morphism {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+  }
+  
+  .glass-morphism-dark {
+    @apply backdrop-blur-xl bg-gray-900/30 border border-white/10;
+  }
+  
+  /* Custom glow effects */
+  .glow-blue {
+    box-shadow: 0 0 30px rgba(0, 119, 255, 0.3),
+                0 0 60px rgba(0, 119, 255, 0.2),
+                0 0 90px rgba(0, 119, 255, 0.1);
+  }
+  
+  .glow-emerald {
+    box-shadow: 0 0 30px rgba(0, 198, 169, 0.3),
+                0 0 60px rgba(0, 198, 169, 0.2),
+                0 0 90px rgba(0, 198, 169, 0.1);
+  }
+  
+  /* Text gradients */
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #0077FF 0%, #00C6A9 100%);
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #3F51B5 0%, #0077FF 100%);
+  }
+
+  .shimmer-effect {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .float-smooth {
+    animation: floatSmooth 4s ease-in-out infinite;
+  }
+
+  .fade-in {
+    animation: fadeIn 2s ease-out forwards;
+  }
+
+  .bounce {
+    animation: bounce 1s infinite;
+  }
+
+  .center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .scale-hover {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .scale-hover:hover {
+    transform: scale(1.05);
+  }
+
+  .button-glow {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .button-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  .button-glow:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* Modern scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800 rounded-full;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-tech-blue-400 dark:bg-tech-emerald-500 rounded-full;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-tech-blue-500 dark:bg-tech-emerald-400;
+}
+
+/* Modern Keyframe Animations */
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 10px currentColor);
+  }
+  50% {
+    filter: brightness(1.2) drop-shadow(0 0 20px currentColor);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.8;
+  }
+  33% {
+    transform: translateY(-15px) rotate(3deg) scale(1.05);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(5px) rotate(-3deg) scale(0.95);
+    opacity: 0.9;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+/* Neon text effect */
+.neon-text {
+  text-shadow: 
+    0 0 7px currentColor,
+    0 0 10px currentColor,
+    0 0 21px currentColor;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
